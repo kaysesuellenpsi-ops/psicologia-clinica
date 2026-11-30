@@ -19,6 +19,7 @@
  --texto-sobre:#7e3034;
  --texto-faq:#7e3034;
  --quadro-1-fundo:transparent; --quadro-1-letras:#7e3034; --quadro-1-borda:#7e3034;
+ --faq-letras:#7e3034;
  --quadro-servicos-fundo:#fffff0; --quadro-servicos-letras:#7e3034; --quadro-servicos-borda:#7e3034;
  --quadro-2-fundo:#ffffff;     --quadro-2-letras:#7e3034; --quadro-2-borda:#7e3034;
  --quadro-3-fundo:#ffffff;     --quadro-3-letras:#7e3034; --quadro-3-borda:#7e3034;
@@ -146,9 +147,9 @@ body{font-family:var(--sans);background:#1d241c;color:#fff;line-height:1.7;overf
 .faq-card.aberto .faq-icone-badge{background:currentColor}
 .faq-card.aberto .faq-icone-badge svg{stroke:var(--fundo-sobre-faq)}
 .faq-card.aberto .faq-seta{transform:rotate(45deg)}
-.faq-conteudo{display:none;padding:0 1.2rem 1.15rem 3.95rem}
+.faq-conteudo{display:none;padding:0 1.2rem 1.15rem 3.95rem;color:var(--faq-letras)}
 .faq-card.aberto .faq-conteudo{display:block}
-.faq-conteudo p{margin:0;max-width:none}
+.faq-conteudo p{margin:0;max-width:none;color:var(--faq-letras)}
 
 /* ===== Final da página (WhatsApp, Instagram, Parcerias, Online, Presencial) ===== */
 .rodape-contato{position:relative;z-index:2;padding:clamp(3.5rem,8vw,5.5rem) 1.5rem;background:var(--rodape-fundo);color:var(--rodape-letras)}
@@ -443,6 +444,7 @@ var MAPA_CORES = {
  cor_texto_sobre:'--texto-sobre',
  cor_texto_faq:'--texto-faq',
  cor_pilares_fundo:'--quadro-1-fundo',cor_pilares_letras:'--quadro-1-letras',cor_pilares_borda:'--quadro-1-borda',
+ cor_faq_letras:'--faq-letras',
  cor_servicos_fundo:'--quadro-servicos-fundo',cor_servicos_letras:'--quadro-servicos-letras',cor_servicos_borda:'--quadro-servicos-borda',
  cor_online_fundo:'--quadro-2-fundo',cor_online_letras:'--quadro-2-letras',cor_online_borda:'--quadro-2-borda',
  cor_presencial_fundo:'--quadro-3-fundo',cor_presencial_letras:'--quadro-3-letras',cor_presencial_borda:'--quadro-3-borda',
