@@ -137,14 +137,14 @@ body{font-family:var(--sans);background:#1d241c;color:#fff;line-height:1.7;overf
 
 /* ===== Perguntas frequentes (subtópicos como ícones clicáveis com texto dentro) ===== */
 .faq-lista{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
-.faq-card{border-radius:16px;background:var(--quadro-1-fundo);color:var(--quadro-1-letras);border:1px solid var(--quadro-1-borda);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.faq-card{border-radius:16px;background:var(--quadro-1-fundo);color:var(--texto-faq);border:1px solid var(--quadro-1-borda);overflow:hidden;transition:box-shadow .2s,transform .2s}
 .faq-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.faq-gatilho{width:100%;background:transparent;border:0;color:inherit;cursor:pointer;display:flex;align-items:center;gap:.9rem;padding:1.05rem 1.2rem;text-align:left}
-.faq-icone-badge{flex:0 0 38px;width:38px;height:38px;border-radius:999px;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;transition:transform .25s,background .25s,color .25s}
-.faq-icone-badge svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.faq-pergunta{font-family:var(--serif);font-style:normal;font-size:1.4rem;line-height:1.25;flex:1}
-.faq-seta{flex:0 0 auto;font-size:1.2rem;line-height:1;transition:transform .25s;opacity:.8}
-.faq-card.aberto .faq-icone-badge{background:currentColor}
+.faq-gatilho{width:100%;background:transparent;border:0;color:var(--texto-faq);cursor:pointer;display:flex;align-items:center;gap:.9rem;padding:1.05rem 1.2rem;text-align:left}
+.faq-icone-badge{flex:0 0 38px;width:38px;height:38px;border-radius:999px;border:1px solid var(--texto-faq);display:flex;align-items:center;justify-content:center;transition:transform .25s,background .25s,color .25s}
+.faq-icone-badge svg{width:18px;height:18px;stroke:var(--texto-faq);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.faq-pergunta{font-family:var(--serif);font-style:normal;font-size:1.4rem;line-height:1.25;flex:1;color:var(--texto-faq)}
+.faq-seta{flex:0 0 auto;font-size:1.2rem;line-height:1;transition:transform .25s;opacity:.8;color:var(--texto-faq)}
+.faq-card.aberto .faq-icone-badge{background:var(--texto-faq)}
 .faq-card.aberto .faq-icone-badge svg{stroke:var(--fundo-sobre-faq)}
 .faq-card.aberto .faq-seta{transform:rotate(45deg)}
 .faq-conteudo{display:none;padding:0 1.2rem 1.15rem 3.95rem;color:var(--faq-letras)}
