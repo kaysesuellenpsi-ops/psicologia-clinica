@@ -55,7 +55,7 @@ body{font-family:var(--sans);background:#1d241c;color:#fff;line-height:1.7;overf
 .menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 
-/* ===== Painel do menu: 2 ícones ("Nesta página" e "Já sou cliente") ===== */
+/* ===== Painel do menu ("Nesta página", "Já sou cliente" e "Quero me tornar cliente") ===== */
 .menu{position:fixed;top:0;right:0;z-index:15;width:min(320px,85vw);height:100vh;background:var(--menu-fundo);color:var(--menu-letras);padding:6.5rem 1.8rem 2rem;transform:translateX(100%);transition:transform .35s;box-shadow:-8px 0 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:.85rem;overflow-y:auto}
 .menu.aberto{transform:none}
 .menu-item{width:100%;display:flex;align-items:center;gap:.85rem;padding:.95rem 1.05rem;border-radius:14px;border:1px solid color-mix(in srgb,var(--menu-letras) 32%,transparent);background:transparent;color:inherit;text-decoration:none;cursor:pointer;text-align:left;transition:background .2s,transform .2s}
@@ -206,6 +206,14 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
       <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     </span>
     <span class="menu-item-titulo">Já sou cliente</span>
+    <span class="menu-item-seta" aria-hidden="true">↗</span>
+  </a>
+
+  <a class="menu-item" id="linkQueroMeTornarCliente" href="#" target="_blank" rel="noopener">
+    <span class="menu-item-icone" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+    </span>
+    <span class="menu-item-titulo">Quero me tornar cliente</span>
     <span class="menu-item-seta" aria-hidden="true">↗</span>
   </a>
 </nav>
@@ -527,6 +535,11 @@ function atualizarLinks(d){
    ? normalizarUrl(d.cliente_url,'#')
    : linkWhats(numero,d.mensagem_cliente||'Olá, Kayse! Já sou cliente e gostaria de falar com você.');
  definirHref('linkJaSouCliente',clienteUrl);
+
+ var queroMeTornarClienteUrl=String(d.quero_tornar_cliente_url||'').trim()
+   ? normalizarUrl(d.quero_tornar_cliente_url,'#')
+   : '#';
+ definirHref('linkQueroMeTornarCliente',queroMeTornarClienteUrl);
 }
 function aplicarCores(d){
  Object.keys(MAPA_CORES).forEach(function(k){
@@ -888,6 +901,13 @@ sublinksPagina.querySelectorAll('a').forEach(function(a){
  a.addEventListener('click',function(){toggleMenu(false)});
 });
 document.getElementById('linkJaSouCliente').addEventListener('click',function(){
+ toggleMenu(false);
+});
+document.getElementById('linkQueroMeTornarCliente').addEventListener('click',function(e){
+ var href = this.getAttribute('href');
+ if(!href || href === '#'){
+   e.preventDefault();
+ }
  toggleMenu(false);
 });
 
